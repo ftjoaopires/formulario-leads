@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d0d" />
   <title>João Pires — Fisioterapia</title>
   <!-- Meta Pixel Code -->
   <script>
@@ -22,7 +23,21 @@
       src="https://www.facebook.com/tr?id=1227437729146287&ev=PageView&noscript=1"/>
   </noscript>
   <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --amarelo: #f5c400;
+      --amarelo-escuro: #e0b300;
+      --preto: #0d0d0d;
+      --cinza-escuro: #1a1a1a;
+      --texto: #1c1c1c;
+      --texto-suave: #5c5c5c;
+      --linha: #e6e6e6;
+      --fundo-campo: #f6f6f4;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,187 +45,255 @@
     }
 
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #fff;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background: #f2f2ef;
+      color: var(--texto);
       min-height: 100vh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 32px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-      max-width: 420px;
-      width: 100%;
-      padding: 36px 28px 32px;
+    /* Topo escuro */
+    .topo {
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245,196,0,0.18) 0%, rgba(245,196,0,0) 60%),
+        var(--preto);
+      color: #fff;
       text-align: center;
+      padding: 28px 20px 88px;
     }
 
-    /* Foto */
     .foto-wrapper {
-      margin-bottom: 20px;
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
     }
 
     .foto-wrapper img {
-      width: 110px;
-      height: 110px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #f5c400;
+      border: 3px solid var(--amarelo);
+      box-shadow: 0 0 0 6px rgba(245,196,0,0.15);
     }
 
-    /* Headline */
+    .nome {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: 14px;
+    }
+
     .headline {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #111;
-      margin-bottom: 18px;
-      line-height: 1.4;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 340px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+    }
+
+    .headline .nb { color: inherit; white-space: nowrap; }
+
+    .headline span:not(.nb) {
+      color: var(--amarelo);
+    }
+
+    /* Cartão principal */
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+      max-width: 440px;
+      width: calc(100% - 32px);
+      margin: -64px auto 0;
+      padding: 26px 22px 24px;
     }
 
     /* Lista de objeções */
     .objecoes {
       list-style: none;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 22px;
     }
 
     .objecoes li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 0.97rem;
-      color: #222;
-      padding: 6px 0;
-      border-bottom: 1px solid #f0f0f0;
-      line-height: 1.4;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.45;
+      padding: 13px 14px;
+      background: #fffbea;
+      border: 1px solid #f6e7a6;
+      border-radius: 14px;
     }
 
-    .objecoes li:last-child {
-      border-bottom: none;
-    }
-
-    .seta {
-      color: #f5c400;
-      font-size: 1rem;
+    .icone {
       flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--amarelo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 1px;
     }
 
-    /* CTA texto */
-    .cta-texto {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #111;
-      margin-bottom: 4px;
+    .icone svg {
+      width: 13px;
+      height: 13px;
     }
 
+    /* CTA texto */
     .cta-sub {
-      font-size: 0.93rem;
-      color: #555;
-      margin-bottom: 22px;
+      font-size: 0.97rem;
+      color: var(--texto-suave);
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .cta-sub strong {
+      color: var(--texto);
+      background: linear-gradient(transparent 60%, rgba(245,196,0,0.45) 60%);
     }
 
     /* Formulário */
     form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    input, select, textarea {
+    .linha-dupla {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    input, textarea {
       width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid #ddd;
-      border-radius: 10px;
-      font-size: 0.97rem;
-      color: #222;
-      background: #fafafa;
+      padding: 15px 15px;
+      border: 1.5px solid var(--linha);
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--texto);
+      background: var(--fundo-campo);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
       font-family: inherit;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: #f5c400;
+    input:focus, textarea:focus {
+      border-color: var(--amarelo);
       background: #fff;
+      box-shadow: 0 0 0 4px rgba(245,196,0,0.18);
     }
 
     input::placeholder, textarea::placeholder {
-      color: #aaa;
+      color: #9a9a9a;
     }
 
     .telemovel-wrapper {
       display: flex;
       align-items: center;
-      border: 1.5px solid #ddd;
-      border-radius: 10px;
-      background: #fafafa;
+      border: 1.5px solid var(--linha);
+      border-radius: 12px;
+      background: var(--fundo-campo);
       overflow: hidden;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
     .telemovel-wrapper:focus-within {
-      border-color: #f5c400;
+      border-color: var(--amarelo);
       background: #fff;
+      box-shadow: 0 0 0 4px rgba(245,196,0,0.18);
     }
 
     .telemovel-prefix {
-      padding: 13px 10px 13px 14px;
-      font-size: 0.97rem;
-      color: #222;
-      background: transparent;
+      padding: 15px 12px 15px 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--texto);
       white-space: nowrap;
       user-select: none;
+      border-right: 1.5px solid var(--linha);
+      margin-right: 12px;
     }
 
     .telemovel-wrapper input {
       border: none;
       border-radius: 0;
       background: transparent;
-      padding: 13px 14px 13px 0;
+      padding: 15px 15px 15px 0;
       flex: 1;
+      box-shadow: none;
     }
 
     .telemovel-wrapper input:focus {
-      border-color: transparent;
       background: transparent;
+      box-shadow: none;
     }
 
     textarea {
       resize: none;
-      height: 80px;
+      height: 92px;
     }
 
     button[type="submit"] {
-      background: #f5c400;
-      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--amarelo);
+      color: var(--preto);
       border: none;
-      border-radius: 10px;
-      padding: 15px;
-      font-size: 1rem;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: 18px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
       cursor: pointer;
-      margin-top: 4px;
-      transition: background 0.2s, transform 0.1s;
-      letter-spacing: 0.01em;
+      margin-top: 6px;
+      box-shadow: 0 8px 22px rgba(245,196,0,0.45);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    button[type="submit"] svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s;
     }
 
     button[type="submit"]:hover {
-      background: #e0b300;
+      background: var(--amarelo-escuro);
+    }
+
+    button[type="submit"]:hover svg {
+      transform: translateX(3px);
     }
 
     button[type="submit"]:active {
       transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(245,196,0,0.4);
     }
 
     .rodape {
-      margin-top: 16px;
-      font-size: 0.78rem;
-      color: #bbb;
+      text-align: center;
+      margin: 22px 0 36px;
+      font-size: 0.8rem;
+      color: #9a9a9a;
+      letter-spacing: 0.02em;
     }
 
     /* Página de obrigado (oculta por defeito) */
@@ -228,52 +311,70 @@
     #obrigado h2 {
       font-size: 1.3rem;
       font-weight: 700;
-      color: #111;
+      color: var(--texto);
       margin-bottom: 8px;
     }
 
     #obrigado p {
       font-size: 0.95rem;
-      color: #555;
+      color: var(--texto-suave);
       line-height: 1.5;
+    }
+
+    @media (min-width: 600px) {
+      .topo {
+        padding-top: 56px;
+      }
+
+      .headline {
+        font-size: 1.75rem;
+        max-width: 400px;
+      }
+
+      .card {
+        padding: 32px 30px 28px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-
-    <!-- Foto -->
+  <header class="topo">
     <div class="foto-wrapper">
-      <!-- Substitui o src pelo caminho/URL da tua foto -->
       <img src="foto.png" alt="João Pires — Fisioterapeuta" />
     </div>
+    <p class="nome">João Pires · Fisioterapeuta</p>
+    <h1 class="headline">Se queres voltar ao teu <span class="nb">dia‑a‑dia</span> <span>sem dores</span> e…</h1>
+  </header>
 
-    <!-- Headline -->
-    <p class="headline">Se queres voltar ao teu dia-a-dia<br>sem dores e…</p>
+  <main class="card">
 
     <!-- Lista de objeções -->
     <ul class="objecoes">
-      <li><span class="seta">&#10148;</span> Foste operado e queres recuperar mais rápido do que o previsto</li>
-      <li><span class="seta">&#10148;</span> Tens dores há meses (ou anos) sem resultado duradouro</li>
-      <li><span class="seta">&#10148;</span> Queres voltar a treinar, jogar ou correr sem medo</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Foste operado e queres recuperar mais rápido do que o previsto</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Tens dores há meses (ou anos) sem resultado duradouro</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Queres voltar a treinar, jogar ou correr sem medo</li>
     </ul>
 
     <!-- CTA texto -->
     <p class="cta-sub">Preenche os teus dados e marca a tua avaliação <strong>gratuita, sem compromisso</strong>.</p>
 
     <!-- Formulário -->
-    <!-- IMPORTANTE: substitui YOUR_FORM_ID pelo teu ID do Formspree (ver instruções em baixo) -->
     <form id="formulario" action="https://hook.eu1.make.com/5ly02gq7s4heqezyyqj5x21kpqfj3s51" method="POST">
-      <input type="text"  name="nome"      placeholder="Nome"               required />
-      <input type="text"  name="sobrenome" placeholder="Sobrenome"          required />
-      <input type="email" name="email"     placeholder="Email"              required />
+      <div class="linha-dupla">
+        <input type="text"  name="nome"      placeholder="Nome"      autocomplete="given-name"  required />
+        <input type="text"  name="sobrenome" placeholder="Sobrenome" autocomplete="family-name" required />
+      </div>
+      <input type="email" name="email" placeholder="Email" autocomplete="email" required />
       <div class="telemovel-wrapper">
         <span class="telemovel-prefix">+351</span>
-        <input type="tel" name="telemovel" id="telemovel-input" placeholder="912 345 678" required />
+        <input type="tel" name="telemovel" id="telemovel-input" placeholder="912 345 678" autocomplete="tel-national" inputmode="tel" required />
       </div>
-      <textarea           name="lesao"     placeholder="Qual é a tua lesão ou problema?" required></textarea>
+      <textarea name="lesao" placeholder="Qual é a tua lesão ou problema?" required></textarea>
 
-      <button type="submit">Quero ser contactado</button>
+      <button type="submit">
+        Quero ser contactado
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </button>
     </form>
 
     <!-- Mensagem de obrigado (aparece após submissão) -->
@@ -282,9 +383,9 @@
       <h2>Obrigado, recebi os teus dados!</h2>
       <p>Vou entrar em contacto contigo brevemente.<br>Até já! 💪</p>
     </div>
+  </main>
 
-    <p class="rodape">João Pires · Fisioterapeuta</p>
-  </div>
+  <p class="rodape">João Pires · Fisioterapeuta</p>
 
   <script>
     const form = document.getElementById('formulario');
