@@ -359,7 +359,7 @@
     <p class="cta-sub">Preenche os teus dados e marca a tua avaliação <strong>gratuita, sem compromisso</strong>.</p>
 
     <!-- Formulário -->
-    <form id="formulario" action="https://hook.eu1.make.com/5ly02gq7s4heqezyyqj5x21kpqfj3s51" method="POST">
+    <form id="formulario" action="https://crmapi.fisiojoaopires.com/api/public/lead" method="POST">
       <div class="linha-dupla">
         <input type="text"  name="nome"      placeholder="Nome"      autocomplete="given-name"  required />
         <input type="text"  name="sobrenome" placeholder="Sobrenome" autocomplete="family-name" required />
@@ -370,6 +370,8 @@
         <input type="tel" name="telemovel" id="telemovel-input" placeholder="912 345 678" autocomplete="tel-national" inputmode="tel" required />
       </div>
       <textarea name="lesao" placeholder="Qual é a tua lesão ou problema?" required></textarea>
+      <!-- Armadilha para bots: invisível para pessoas, não preencher -->
+      <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
 
       <button type="submit">
         Quero ser contactado
@@ -398,7 +400,8 @@
       data.set('telemovel', '351' + numero.slice(-9));
 
       const params = new URLSearchParams(window.location.search);
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function(key) {
+      // Origem do anúncio (o CRM guarda-a na lead para calcular o ROAS por anúncio)
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ad_id'].forEach(function(key) {
         if (params.get(key)) data.set(key, params.get(key));
       });
 
@@ -407,7 +410,8 @@
       fetch(form.action, {
         method: 'POST',
         body: data,
-        mode: 'no-cors'
+        mode: 'no-cors',
+        keepalive: true
       });
 
       setTimeout(function() {
