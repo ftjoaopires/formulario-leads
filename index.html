@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0d0d" />
+  <meta name="theme-color" content="#0a0a0a" />
   <title>João Pires — Fisioterapia</title>
   <!-- Meta Pixel Code -->
   <script>
@@ -25,17 +25,19 @@
   <!-- End Meta Pixel Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --amarelo: #f5c400;
-      --amarelo-escuro: #e0b300;
-      --preto: #0d0d0d;
-      --cinza-escuro: #1a1a1a;
-      --texto: #1c1c1c;
-      --texto-suave: #5c5c5c;
-      --linha: #e6e6e6;
-      --fundo-campo: #f6f6f4;
+      /* Identidade do gabinete (igual ao site fisiojoaopires.com) */
+      --tinta: #0a0a0a;
+      --tinta-hover: #2b2b2b;
+      --papel: #fcfbf9;
+      --nevoa: #f5f3f0;
+      --texto: #0a0a0a;
+      --texto-suave: #636363;
+      --texto-inverso-suave: #a8a6a2;
+      --linha: #e2e0dc;
+      --fundo-campo: #f5f3f0;
     }
 
     * {
@@ -45,8 +47,8 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-      background: #f2f2ef;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--nevoa);
       color: var(--texto);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -55,9 +57,9 @@
     /* Topo escuro */
     .topo {
       background:
-        radial-gradient(120% 80% at 50% 0%, rgba(245,196,0,0.18) 0%, rgba(245,196,0,0) 60%),
-        var(--preto);
-      color: #fff;
+        radial-gradient(120% 80% at 50% 0%, rgba(252,251,249,0.08) 0%, rgba(252,251,249,0) 60%),
+        var(--tinta);
+      color: var(--papel);
       text-align: center;
       padding: 28px 20px 88px;
     }
@@ -74,8 +76,8 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--amarelo);
-      box-shadow: 0 0 0 6px rgba(245,196,0,0.15);
+      border: 2px solid var(--papel);
+      box-shadow: 0 0 0 6px rgba(252,251,249,0.08);
     }
 
     .nome {
@@ -83,14 +85,22 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--amarelo);
+      color: var(--texto-inverso-suave);
       margin-bottom: 14px;
     }
 
+    .logo {
+      display: block;
+      width: 88px;
+      height: auto;
+      margin: 0 auto 22px;
+    }
+
     .headline {
-      font-size: 1.45rem;
-      font-weight: 800;
-      line-height: 1.25;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.2;
       max-width: 340px;
       margin: 0 auto;
       letter-spacing: -0.01em;
@@ -99,7 +109,10 @@
     .headline .nb { color: inherit; white-space: nowrap; }
 
     .headline span:not(.nb) {
-      color: var(--amarelo);
+      font-style: italic;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
     }
 
     /* Cartão principal */
@@ -131,8 +144,8 @@
       font-weight: 500;
       line-height: 1.45;
       padding: 13px 14px;
-      background: #fffbea;
-      border: 1px solid #f6e7a6;
+      background: var(--nevoa);
+      border: 1px solid var(--linha);
       border-radius: 14px;
     }
 
@@ -141,7 +154,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--amarelo);
+      background: var(--tinta);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -165,7 +178,9 @@
 
     .cta-sub strong {
       color: var(--texto);
-      background: linear-gradient(transparent 60%, rgba(245,196,0,0.45) 60%);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
 
     /* Formulário */
@@ -195,9 +210,9 @@
     }
 
     input:focus, textarea:focus {
-      border-color: var(--amarelo);
+      border-color: var(--tinta);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(245,196,0,0.18);
+      box-shadow: 0 0 0 4px rgba(10,10,10,0.06);
     }
 
     input::placeholder, textarea::placeholder {
@@ -215,9 +230,9 @@
     }
 
     .telemovel-wrapper:focus-within {
-      border-color: var(--amarelo);
+      border-color: var(--tinta);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(245,196,0,0.18);
+      box-shadow: 0 0 0 4px rgba(10,10,10,0.06);
     }
 
     .telemovel-prefix {
@@ -255,17 +270,18 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: var(--amarelo);
-      color: var(--preto);
+      background: var(--tinta);
+      color: var(--papel);
       border: none;
       border-radius: 14px;
       padding: 18px;
       font-family: inherit;
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 8px 22px rgba(245,196,0,0.45);
+      box-shadow: 0 10px 24px rgba(10,10,10,0.22);
       transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
     }
 
@@ -276,7 +292,7 @@
     }
 
     button[type="submit"]:hover {
-      background: var(--amarelo-escuro);
+      background: var(--tinta-hover);
     }
 
     button[type="submit"]:hover svg {
@@ -285,7 +301,7 @@
 
     button[type="submit"]:active {
       transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(245,196,0,0.4);
+      box-shadow: 0 4px 12px rgba(10,10,10,0.2);
     }
 
     .rodape {
@@ -327,7 +343,7 @@
       }
 
       .headline {
-        font-size: 1.75rem;
+        font-size: 1.95rem;
         max-width: 400px;
       }
 
@@ -339,10 +355,11 @@
 </head>
 <body>
   <header class="topo">
+    <img class="logo" src="logo-negativo.svg" alt="João Pires Fisioterapia" />
     <div class="foto-wrapper">
       <img src="foto.png" alt="João Pires — Fisioterapeuta" />
     </div>
-    <p class="nome">João Pires · Fisioterapeuta</p>
+    <p class="nome">Avaliação gratuita</p>
     <h1 class="headline">Se queres voltar ao teu <span class="nb">dia‑a‑dia</span> <span>sem dores</span> e…</h1>
   </header>
 
@@ -350,9 +367,9 @@
 
     <!-- Lista de objeções -->
     <ul class="objecoes">
-      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Foste operado e queres recuperar mais rápido do que o previsto</li>
-      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Tens dores há meses (ou anos) sem resultado duradouro</li>
-      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Queres voltar a treinar, jogar ou correr sem medo</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#fcfbf9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Foste operado e queres recuperar mais rápido do que o previsto</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#fcfbf9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Tens dores há meses (ou anos) sem resultado duradouro</li>
+      <li><span class="icone"><svg viewBox="0 0 16 16" fill="none" stroke="#fcfbf9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span> Queres voltar a treinar, jogar ou correr sem medo</li>
     </ul>
 
     <!-- CTA texto -->
